@@ -9,6 +9,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import pages.CheckoutOverviewPage;
 
 import pages.CartPage;
 import pages.InventoryPage;
@@ -70,6 +71,11 @@ public class CartFlowTest {
         	assertTrue(
         		    driver.getCurrentUrl().contains("checkout-step-two")
         		);
+        	
+        	CheckoutOverviewPage overviewPage =
+        		    new CheckoutOverviewPage(driver);
+
+        		overviewPage.finishCheckout();
     }
 
     @AfterEach
