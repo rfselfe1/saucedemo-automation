@@ -7,10 +7,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 import pages.CartPage;
 import pages.InventoryPage;
 import pages.LoginPage;
+import pages.CheckoutPage;
 
 public class CartFlowTest {
 
@@ -50,6 +53,23 @@ public class CartFlowTest {
         );
 
         cartPage.clickCheckout();
+        
+        CheckoutPage checkoutPage =
+        	    new CheckoutPage(driver);
+
+        	checkoutPage.enterCustomerDetails(
+        	    "James",
+        	    "Bond",
+        	    "12345"
+        	);
+
+        	assertTrue(
+        	    driver.getCurrentUrl().contains("checkout-step-two")
+        	);
+        	
+        	assertTrue(
+        		    driver.getCurrentUrl().contains("checkout-step-two")
+        		);
     }
 
     @AfterEach
